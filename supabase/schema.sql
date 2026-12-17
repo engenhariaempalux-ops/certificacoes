@@ -91,6 +91,11 @@ drop trigger if exists produtos_historico on public.produtos;
 create trigger produtos_historico after insert or update on public.produtos
 for each row execute function public.produtos_historico();
 
+-- Permissões de acesso pelo app (projetos novos do Supabase não liberam sozinhos)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.fornecedores, public.familias, public.produtos to authenticated;
+grant select on public.historico_status to authenticated;
+
 -- Segurança: só usuários logados (convidados por você) veem e editam -----
 alter table public.fornecedores     enable row level security;
 alter table public.familias         enable row level security;
