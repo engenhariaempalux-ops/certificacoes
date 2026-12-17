@@ -31,9 +31,9 @@ São três serviços:
 2. Abra o projeto, vá em **SQL Editor › New query** e cole todo o conteúdo do arquivo [`supabase/schema.sql`](supabase/schema.sql). Depois clique em **Run**.
 3. Em **Authentication › Sign In / Providers**, deixe **Email** ligado e **desligue "Allow new users to sign up"**. Assim ninguém se cadastra sozinho.
 4. Em **Authentication › Users › Invite user**, convide cada pessoa da equipe pelo e-mail. Comece por você.
-5. Em **Project Settings › API**, copie dois valores para usar no passo 2:
-   - a **Project URL**;
-   - a chave **anon public**.
+5. Copie dois valores para usar no passo 2:
+   - a **Project URL**: `https://<id-do-projeto>.supabase.co` (o id aparece no endereço do painel);
+   - a **Publishable key** (começa com `sb_publishable_`), em **Project Settings › API Keys**. **Nunca** use a *Secret key*.
 
 ### 2. Site (Cloudflare Pages)
 
@@ -44,7 +44,7 @@ São três serviços:
    - Build output directory: `dist`.
 3. Em **Environment variables**, adicione:
    - `VITE_SUPABASE_URL`, com a Project URL.
-   - `VITE_SUPABASE_ANON_KEY`, com a chave anon public.
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`, com a Publishable key.
 4. Clique em **Save and Deploy**. No fim aparece o endereço do site, algo como `https://certificacoes.pages.dev`.
 5. Volte no Supabase, em **Authentication › URL Configuration**:
    - Em **Site URL**, coloque esse endereço.
@@ -52,7 +52,7 @@ São três serviços:
 
 Pronto. A partir daqui, toda mudança enviada para o GitHub vai ao ar sozinha em 1 ou 2 minutos.
 
-> A chave *anon public* pode aparecer no site sem problema: ela só permite o que as regras do banco liberam, e o banco só libera para quem está logado. A senha do banco e a chave *service_role* **nunca** devem ir para o código.
+> A *Publishable key* pode aparecer no site sem problema: ela só permite o que as regras do banco liberam, e o banco só libera para quem está logado. A senha do banco e a *Secret key* **nunca** devem ir para o código.
 
 ### 3. Primeiro uso
 
