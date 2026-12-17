@@ -4,6 +4,7 @@ import { useDados } from '../lib/dados'
 import { gerarPdf, textoEmail, type Escopo } from '../lib/exportar'
 import { porFornecedor, resumir } from '../lib/resumo'
 import { STATUS, STATUS_ORDEM } from '../lib/types'
+import { Logo } from './Marca'
 
 /** Gera o PDF de verdade e a mensagem pronta para colar no e-mail. */
 export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: string; aoFechar: () => void }) {
@@ -46,7 +47,7 @@ export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: strin
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, padding: 20, background: 'var(--fundo)' }}>
         <div style={{ flex: '1 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <span className="pequeno" style={{ fontWeight: 600, color: 'var(--texto2)' }}>Prévia do PDF</span>
+            <span className="secao-rot" style={{ padding: 0 }}>Prévia do PDF</span>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12 }}>
               {fornecedorId && (
                 <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -58,18 +59,18 @@ export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: strin
               </label>
             </div>
           </div>
-          <div style={{ background: '#fff', border: '1px solid #D1D1D1', boxShadow: '0 2px 8px rgba(0,0,0,.06)', padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, borderBottom: '2px solid #1B1B1B', paddingBottom: 12 }}>
-              <div>
-                <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '.02em' }}>EMPALUX</div>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Relatório de certificação de produtos</div>
+          <div style={{ background: '#fff', border: '1px solid var(--linha)', boxShadow: 'var(--shadow-md)', borderRadius: 4, overflow: 'hidden', padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ margin: '-32px -36px 0', padding: '20px 36px', background: 'var(--gradient-brand)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, borderBottom: '4px solid var(--yellow-500)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <Logo variante="clara" altura={22} />
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#fff' }}>Relatório de certificação de produtos</div>
               </div>
-              <div className="pequeno" style={{ textAlign: 'right', color: 'var(--texto2)' }}>{escopo.todas ? 'Todas as fábricas' : `Fábrica: ${escopo.titulo}`}</div>
+              <div className="pequeno" style={{ textAlign: 'right', color: 'rgba(255,255,255,.8)' }}>{escopo.todas ? 'Todas as fábricas' : `Fábrica: ${escopo.titulo}`}</div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: 8 }}>
               {([[r.n, 'Produtos'], [r.familias, 'Famílias'], [r.qtd.certificado, 'Certificados emitidos'], [r.faltam, 'Faltam emitir'], [`${r.pct.certificado}%`, 'Certificado']] as const).map(([v, l]) => (
-                <div key={l} style={{ border: '1px solid var(--linha)', borderRadius: 6, padding: '8px 10px' }}>
-                  <div className="num" style={{ fontSize: 18, fontWeight: 700 }}>{v}</div>
+                <div key={l} style={{ border: '1px solid var(--linha)', borderRadius: 8, padding: '8px 10px' }}>
+                  <div className="alt num" style={{ fontSize: 18, fontWeight: 700, color: 'var(--texto)' }}>{v}</div>
                   <div style={{ fontSize: 10, color: 'var(--texto2)' }}>{l}</div>
                 </div>
               ))}
@@ -84,7 +85,7 @@ export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: strin
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid #1B1B1B' }}>
+                <tr style={{ background: 'var(--blue-700)', color: '#fff' }}>
                   <th scope="col" style={{ textAlign: 'left', padding: '6px 4px' }}>{escopo.todas ? 'Fábrica' : 'Família'}</th>
                   {['Produtos', 'Produção', 'Laboratório', 'Certificados', 'Faltam', '% cert.'].map((c) => <th key={c} scope="col" style={{ textAlign: 'right', padding: '6px 4px' }}>{c}</th>)}
                 </tr>
@@ -92,13 +93,13 @@ export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: strin
               <tbody>
                 {linhas.map(({ nome, s }) => (
                   <tr key={nome} style={{ borderBottom: '1px solid var(--linha)' }}>
-                    <th scope="row" style={{ textAlign: 'left', padding: '6px 4px' }}>{nome}</th>
+                    <th scope="row" style={{ textAlign: 'left', padding: '6px 4px', color: 'var(--texto)' }}>{nome}</th>
                     {[s.n, s.qtd.producao, s.qtd.laboratorio, s.qtd.certificado, s.faltam, `${s.pct.certificado}%`].map((v, i) => <td key={i} className="num" style={{ textAlign: 'right', padding: '6px 4px' }}>{v}</td>)}
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ borderTop: '1px solid #1B1B1B', fontWeight: 700 }}>
+                <tr style={{ borderTop: '2px solid var(--blue-900)', fontWeight: 700, color: 'var(--texto)' }}>
                   <td style={{ padding: '6px 4px' }}>{escopo.todas ? 'Empalux (total)' : 'Total'}</td>
                   {[r.n, r.qtd.producao, r.qtd.laboratorio, r.qtd.certificado, r.faltam, `${r.pct.certificado}%`].map((v, i) => <td key={i} className="num" style={{ textAlign: 'right', padding: '6px 4px' }}>{v}</td>)}
                 </tr>
@@ -109,7 +110,7 @@ export function ExportarModal({ fornecedorId, aoFechar }: { fornecedorId?: strin
         </div>
 
         <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <span className="pequeno" style={{ fontWeight: 600, color: 'var(--texto2)' }}>Mensagem para e-mail</span>
+          <span className="secao-rot" style={{ padding: 0 }}>Mensagem para e-mail</span>
           <label className="campo">Assunto
             <input className="input" readOnly value={base.assunto} />
           </label>

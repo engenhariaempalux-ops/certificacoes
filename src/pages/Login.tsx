@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
+import { Logo, Lux } from '../components/Marca'
 
 /** Entrada por link mágico: a pessoa digita o e-mail e recebe um link para entrar. Só funciona para quem foi convidado. */
 export function Login() {
@@ -25,29 +26,36 @@ export function Login() {
 
   return (
     <div className="login">
-      <form className="cartao" onSubmit={enviar}>
-        <div className="marca">
-          <span className="marca-ico">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-          </span>
-          Controle de Certificação
+      <section className="login-marca">
+        <Logo variante="clara" altura={36} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, position: 'relative', zIndex: 1 }}>
+          <span className="kicker no-escuro">Controle de Certificação</span>
+          <h1>Cada produto, do laboratório ao certificado.</h1>
+          <p style={{ margin: 0, color: 'rgba(255,255,255,.78)', fontSize: 16, maxWidth: 440 }}>Acompanhe fornecedores, famílias e certificados num lugar só.</p>
         </div>
-        <div>
-          <h1 style={{ fontSize: 22, fontWeight: 700 }}>Entrar</h1>
-          <p className="mudo" style={{ margin: '6px 0 0', fontSize: 13 }}>Digite seu e-mail da empresa. Vamos enviar um link de acesso, sem senha.</p>
-        </div>
-        {estado === 'enviado' ? (
-          <div className="ok">Pronto! Abra o e-mail enviado para <b>{email}</b> e clique no link para entrar. Pode fechar esta aba.</div>
-        ) : (
-          <>
-            <label className="campo">E-mail
-              <input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@empalux.com.br" />
-            </label>
-            {erro && <div className="erro">{erro}</div>}
-            <button className="btn btn-p" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : 'Enviar link de acesso'}</button>
-          </>
-        )}
-      </form>
+        <span className="pequeno" style={{ color: 'rgba(255,255,255,.6)', position: 'relative', zIndex: 1 }}>Confiança que ilumina!</span>
+        <Lux pose="acenando" className="lux" />
+      </section>
+      <section className="login-form">
+        <form onSubmit={enviar}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span className="kicker">Acesso da equipe</span>
+            <h2 style={{ fontSize: 28 }}>Entrar</h2>
+            <p className="mudo" style={{ margin: 0, fontSize: 14 }}>Digite seu e-mail da empresa. Você recebe um link de acesso, sem senha.</p>
+          </div>
+          {estado === 'enviado' ? (
+            <div className="ok">Pronto! Abra o e-mail enviado para <b>{email}</b> e clique no link para entrar. Pode fechar esta aba.</div>
+          ) : (
+            <>
+              <label className="campo">E-mail
+                <input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@empalux.com.br" />
+              </label>
+              {erro && <div className="erro">{erro}</div>}
+              <button className="btn btn-acento" style={{ height: 46, fontSize: 15 }} disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : 'Enviar link de acesso'}</button>
+            </>
+          )}
+        </form>
+      </section>
     </div>
   )
 }

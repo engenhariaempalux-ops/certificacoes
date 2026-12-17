@@ -47,9 +47,9 @@ export interface ProdutoCompleto extends Produto {
 }
 
 export const STATUS: Record<Status, { label: string; curto: string; cls: string; cor: string }> = {
-  producao: { label: 'Em produção', curto: 'Em produção', cls: 'c-prod', cor: '#E8A317' },
-  laboratorio: { label: 'No laboratório', curto: 'Laboratório', cls: 'c-lab', cor: '#2B88D8' },
-  certificado: { label: 'Certificado emitido', curto: 'Certificado', cls: 'c-cert', cor: '#2E9E44' },
+  producao: { label: 'Em produção', curto: 'Em produção', cls: 'c-prod', cor: '#E0A800' },
+  laboratorio: { label: 'No laboratório', curto: 'Laboratório', cls: 'c-lab', cor: '#2F8FE0' },
+  certificado: { label: 'Certificado emitido', curto: 'Certificado', cls: 'c-cert', cor: '#1F9D63' },
 }
 export const STATUS_ORDEM: Status[] = ['producao', 'laboratorio', 'certificado']
 

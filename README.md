@@ -61,6 +61,17 @@ Pronto. A partir daqui, toda mudança enviada para o GitHub vai ao ar sozinha em
 
 ---
 
+## Identidade visual
+
+O app segue o Design System Empalux: azuis da marca, amarelo só como destaque, neutros cinza-azulados, Montserrat no texto, Montserrat Alternates nos números e etiquetas, e Univia Pro nos títulos. As cores e medidas ficam no início de `src/styles.css`.
+
+Para completar com os arquivos da marca (eles não vêm no repositório):
+
+- **Logotipo e mascote Lux:** veja `public/marca/LEIA-ME.md`.
+- **Fonte Univia Pro:** veja `public/fonts/LEIA-ME.md`.
+
+---
+
 ## Planilha de importação
 
 | Coluna | Obrigatória | Exemplos aceitos |

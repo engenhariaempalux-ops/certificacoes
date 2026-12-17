@@ -9,6 +9,7 @@ import { ProdutoModal } from '../components/ProdutoModal'
 import { FornecedorModal } from '../components/FornecedorModal'
 import { ImportarModal } from '../components/ImportarModal'
 import { api } from '../lib/api'
+import { Lux } from '../components/Marca'
 
 type Filtro = 'todos' | Status
 
@@ -80,21 +81,21 @@ export function Fornecedores() {
     <div className="duas-colunas">
       <aside className="lateral">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px' }}>
-          <h2 style={{ fontSize: 15, fontWeight: 600 }}>Fornecedores</h2>
+          <h2 style={{ fontSize: 18 }}>Fornecedores</h2>
           <button className="btn btn-sm" onClick={() => setJanela('fornecedor')}>+ Novo</button>
         </div>
-        <button className="btn btn-sm" onClick={() => setJanela('importar')} style={{ justifyContent: 'flex-start' }}>
+        <button className="btn btn-sm" onClick={() => setJanela('importar')}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21V9" /><path d="m7 14 5-5 5 5" /><path d="M5 3h14" /></svg>
           Importar planilha Excel
         </button>
-        <input className="input" type="search" aria-label="Buscar fornecedor ou produto" placeholder="Buscar fornecedor ou produto" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input" type="search" aria-label="Buscar fornecedor ou produto" placeholder="Fornecedor ou produto" value={q} onChange={(e) => setQ(e.target.value)} />
         {nq && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <span className="secao-rot">{achados.length ? `Produtos (${achados.length})` : 'Nenhum produto encontrado'}</span>
             {achados.slice(0, 8).map((p) => (
               <Link key={p.id} className={'item-lat' + (p.id === focoId ? ' ativo' : '')} style={p.id === focoId ? { background: '#FFF6D1' } : undefined}
                 to={`/fornecedores/${p.fornecedor_id}?produto=${p.id}`}>
-                <span className="l1">{p.codigo}<span className={'chip ' + STATUS[p.status].cls} style={{ fontSize: 11, padding: '1px 8px' }}>{STATUS[p.status].curto}</span></span>
+                <span className="l1">{p.codigo}<span className={'chip ' + STATUS[p.status].cls} style={{ fontSize: 11, padding: '2px 8px' }}>{STATUS[p.status].curto}</span></span>
                 <span className="pequeno mudo">{p.fornecedor} · {p.familia}</span>
               </Link>
             ))}
@@ -121,7 +122,8 @@ export function Fornecedores() {
         {aviso && <div className="erro" role="alert">{aviso}</div>}
         {!fornecedor ? (
           <div className="cartao vazio">
-            <b style={{ color: 'var(--texto)', fontSize: 16 }}>Nenhum fornecedor cadastrado</b>
+            <Lux pose="pensando" />
+            <h2 style={{ fontSize: 22 }}>Nenhum fornecedor cadastrado</h2>
             <span>Cadastre o primeiro fornecedor ou importe a planilha Excel com todos de uma vez.</span>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="btn" onClick={() => setJanela('importar')}>Importar Excel</button>
@@ -132,7 +134,7 @@ export function Fornecedores() {
           <>
             <div className="titulo-pag">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span className="pequeno mudo">Fornecedores / {fornecedor.nome}</span>
+                <span className="kicker">Fornecedor</span>
                 <h1>{fornecedor.nome}</h1>
                 <span className="mudo" style={{ fontSize: 13 }}>
                   {plural(r.familias, 'família', 'famílias')} · {plural(r.n, 'produto', 'produtos')} · atualizado em {dataBR(r.ultima)}
@@ -178,6 +180,7 @@ export function Fornecedores() {
               </div>
               {!meus.length ? (
                 <div className="vazio">
+                  <Lux pose="pensando" altura={110} />
                   <span>Este fornecedor ainda não tem produtos.</span>
                   <button className="btn btn-p" onClick={() => setJanela('novoProduto')}>+ Novo produto</button>
                 </div>
@@ -190,7 +193,7 @@ export function Fornecedores() {
                       <tr>
                         <th scope="col" style={{ width: '20%' }}>Produto</th>
                         <th scope="col" style={{ width: '33%' }}>Descrição</th>
-                        <th scope="col" style={{ width: '15%' }}>Última atualização</th>
+                        <th scope="col" style={{ width: '15%' }}>Atualizado</th>
                         <th scope="col" style={{ width: '20%' }}>Status</th>
                         <th scope="col" style={{ width: '12%' }}>Prioridade</th>
                       </tr>
